@@ -5,6 +5,13 @@ name: Publish image
 on:
   push:
     branches: [main]
+    # A docs-only push would build an identical image and open a pin PR that redeploys the same
+    # code. GitHub skips the run only when every changed file matches, so mixed pushes still build.
+    # "Run workflow" still forces a build.
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "LICENSE"
   workflow_dispatch:
 
 permissions:
