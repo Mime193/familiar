@@ -1,0 +1,21 @@
+# Build this repo's image on the self-hosted runner, push it to ghcr.io/mimeworks/familiar, and
+# open a PR in infrastructure-docker that pins the new digest. See Mimeworks/.github.
+name: Publish image
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: publish-image
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    uses: Mimeworks/.github/.github/workflows/publish-image.yml@main
+    secrets: inherit
