@@ -1,6 +1,6 @@
 name: Public mirror
 
-# Copies main to the public read-only mirror, Mime193/familiar. Everything on main is public
+# Copies main to the public read-only mirror, MrMimeDanceTime/familiar. Everything on main is public
 # there, so never commit anything private to this repo. Never commit to the mirror directly:
 # each run force-pushes over it.
 
@@ -29,7 +29,7 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Push to Mime193/familiar
+      - name: Push to MrMimeDanceTime/familiar
         env:
           MIRROR_DEPLOY_KEY: ${{ secrets.MIRROR_DEPLOY_KEY }}
         run: |
@@ -39,4 +39,4 @@ jobs:
           trap 'rm -f "$key"' EXIT
           printf '%s\n' "$MIRROR_DEPLOY_KEY" > "$key"
           export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
-          git push --force git@github.com:Mime193/familiar.git HEAD:refs/heads/main
+          git push --force git@github.com:MrMimeDanceTime/familiar.git HEAD:refs/heads/main
